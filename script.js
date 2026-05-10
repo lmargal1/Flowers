@@ -334,7 +334,6 @@ function scheduleLyrics() {
   // Mensaje final después de toda la letra
   const totalTime = initialDelay + allLines.length * LYRIC_DELAY_MS;
   setTimeout(showFinalMessage, totalTime + FINAL_MESSAGE_DELAY_MS);
-}
 
 
 // ============================================================
