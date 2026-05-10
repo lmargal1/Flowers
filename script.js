@@ -17,33 +17,34 @@
 //
 // ============================================================
 const LYRICS = [
-  { text: "Olvido mi malestar",                              big: false },
-  { text: "tú me conoces mejor",                            big: false },
-  { text: "tú me conoces mejor que yo",                     big: true  },
-  { text: "Soy el reflejo de tu amor",                      big: true },
-  { text: "me aceptas como soy",                            big: false },
-  { text: "que yo esté bien es tu prioridad",               big: false  },
-  { text: "que yo esté bien es tu prioridad",               big: false  },
-  { text: "✦",                                              divider: true },
-  { text: "Doy gracias que estás tú",                       big: false },
-  { text: "que nunca has hecho falta",                      big: false },
-  { text: "dejas todo de lado para que yo esté mejor",      big: false },
-  { text: "✦",                                              divider: true },
-  { text: "Quiero ser como tú",                             big: true  },
-  { text: "Quiero ser como tú",                             big: true  },
-  { text: "✦",                                              divider: true },
-  { text: "Espero que cuando me veas te llenes de orgullo", big: false },
-  { text: "espero que cuando me veas lo veas también",      big: true },
-  { text: "✦",                                              divider: true },
-  { text: "tal vez algún día sea igual de fuerte que tú",   big: false },
-  { text: "esa es tu más grande virtud",                    big: true  },
-  { text: "✦",                                              divider: true },
-  { text: "Hállame con tus caricias en medio del caos",     big: false },
-  { text: "déjame así de cerquita escuchando tu voz",       big: false },
-  { text: "✦",                                              divider: true },
-  { text: "Ay amá",                                         big: true  },
-  { text: "ay amada",                                       big: false },
-  { text: "ay amá",                                         big: true  },
+  { text: "Olvido mi malestar",                          time: 11500, big: false },
+  { text: "tú me conoces mejor",                        time: 14500, big: false },
+  { text: "tú me conoces mejor que yo",                 time: 17500, big: false  },
+  { text: "Soy el reflejo de tu amor",                  time: 21500, big: true  },
+  { text: "me aceptas como soy",                        time: 25500, big: false },
+  { text: "que yo esté bien es tu prioridad",           time: 29000, big: false },
+  { text: "que yo esté bien es tu prioridad",           time: 33000, big: false },
+  { text: "✦",                                          time: 38000, divider: true },
+  { text: "Doy gracias que estás tú",                   time: 43500, big: true },
+  { text: "que nunca has hecho falta",                  time: 47000, big: false },
+  { text: "dejas todo de lado para que yo esté mejor",  time: 50500, big: false },
+  { text: "✦",                                          time: 56000, divider: true },
+  { text: "Quiero ser como tú",                         time: 60000, big: true  },
+  { text: "Quiero ser como tú",                         time: 64500, big: true  },
+  { text: "✦",                                          time: 70000, divider: true },
+  { text: "Espero que cuando me veas te llenes de orgullo", time: 75500, big: false },
+  { text: "espero que cuando me veas lo veas también",  time: 81500, big: true  },
+  { text: "✦",                                          time: 86000, divider: true },
+  { text: "tal vez algún día sea igual de fuerte que tú", time: 89500, big: false },
+  { text: "esa es tu más grande virtud",                time: 95500, big: true  },
+  { text: "✦",                                          time: 100000, divider: true },
+  { text: "Hállame con tus caricias en medio del caos", time: 104500, big: false },
+  { text: "déjame así de cerquita escuchando tu voz",   time: 112500, big: true },
+  { text: "✦",                                          time: 118000, divider: true },
+  { text: "Ay amá",                                     time: 125000, big: true  },
+  { text: "ay amada",                                   time: 128500, big: false },
+  { text: "ay amá",                                     time: 131500, big: true  },
+  { text: "ay amá",                                     time: 131500, big: true  },
 ];
 
 // Tiempo (ms) entre cada línea que aparece
@@ -249,78 +250,40 @@ function startPetals() {
 //  6. LETRAS — aparecen en secuencia
 // ============================================================
 function scheduleLyrics() {
+  // Limpiamos el contenedor por seguridad
+  lyricsContainer.innerHTML = '';
 
-  // Esperar al segundo 22
-  const initialDelay = 22000;
+  LYRICS.forEach((line) => {
+    // 1. Crear el elemento (línea o divisor)
+    const el = document.createElement('div');
+    
+    if (line.divider) {
+      el.className = 'lyric-divider';
+      el.textContent = line.text;
+    } else {
+      el.className = line.big ? 'lyric-line big' : 'lyric-line';
+      el.textContent = line.text;
+    }
 
-  // Cuántas líneas mostrar por bloque
-  const GROUP_SIZE = 3;
+    lyricsContainer.appendChild(el);
 
-  // Crear grupos automáticamente usando tu array actual
-  const lyricGroups = [];
-
-  for (let i = 0; i < LYRICS.length; i += GROUP_SIZE) {
-    lyricGroups.push(LYRICS.slice(i, i + GROUP_SIZE));
-  }
-
-  lyricGroups.forEach((group, groupIndex) => {
-
+    // 2. Programar su aparición según el tiempo definido
     setTimeout(() => {
-
-      // Fade out del grupo anterior
-      lyricsContainer.style.opacity = '0';
-
-      setTimeout(() => {
-
-        // Limpiar contenido anterior
-        lyricsContainer.innerHTML = '';
-
-        // Fade in
-        lyricsContainer.style.opacity = '1';
-
-        // Crear nuevas líneas
-        group.forEach((line, lineIndex) => {
-
-          const el = document.createElement('p');
-
-          if (line.divider) {
-            el.classList.add('lyric-divider');
-            el.textContent = line.text;
-          } else {
-            el.classList.add('lyric-line');
-
-            if (line.big) {
-              el.classList.add('big');
-            }
-
-            el.textContent = line.text;
-          }
-
-          lyricsContainer.appendChild(el);
-
-          // Animación de aparición
-          setTimeout(() => {
-            el.classList.add('visible');
-          }, lineIndex * 500);
-
-        });
-
-      }, 1000);
-
-    }, initialDelay + groupIndex * 10000);
-
+      el.classList.add('visible');
+      // Scroll automático para que la letra nueva siempre sea visible
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, line.time);
   });
 
-  // Mostrar mensaje final
-  const totalTime = initialDelay + lyricGroups.length * 10000;
-
+  // 3. Programar el mensaje final (ajustado al final de la canción)
+  const lastLineTime = LYRICS[LYRICS.length - 1].time;
   setTimeout(() => {
     showFinalMessage();
-  }, totalTime + 3000);
-
+  }, lastLineTime + 5000);
 }
 
-  const allLines = lyricsContainer.querySelectorAll('.lyric-line, .lyric-divider');
+/*  
+const allLines = lyricsContainer.querySelectorAll('.lyric-line, .lyric-divider');
 
   // Las flores tardan ~2.5s en aparecer, esperamos eso antes de empezar la letra
   const initialDelay = 2500;
@@ -334,7 +297,7 @@ function scheduleLyrics() {
   // Mensaje final después de toda la letra
   const totalTime = initialDelay + allLines.length * LYRIC_DELAY_MS;
   setTimeout(showFinalMessage, totalTime + FINAL_MESSAGE_DELAY_MS);
-
+*/
 
 // ============================================================
 //  7. MENSAJE FINAL
