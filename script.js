@@ -1,50 +1,38 @@
-// ============================================================
-//  BOUQUET DIGITAL — script.js
-//  Paleta: dark green / moss green / beige / rosy brown / midnight teal
-// ============================================================
 
-
-// ============================================================
-//  1. LETRA DE "AMÁ" — San Venus
-//
-//  ✏️  INSTRUCCIONES PARA EDITAR:
-//  Escribe cada línea de la canción como un objeto en el array.
-//
-//  Tipos de línea:
-//    { text: "tu texto aquí",  big: false }  →  línea normal (color beige)
-//    { text: "tu texto aquí",  big: true  }  →  línea grande (color rosy brown)
-//    { text: "✦",             divider: true } →  separador decorativo (verde oliva)
-//
-// ============================================================
 const LYRICS = [
-  { text: "Olvido mi malestar",                          time: 11500, big: false },
-  { text: "tú me conoces mejor",                        time: 14500, big: false },
-  { text: "tú me conoces mejor que yo",                 time: 17500, big: false  },
-  { text: "Soy el reflejo de tu amor",                  time: 21500, big: true  },
-  { text: "me aceptas como soy",                        time: 25500, big: false },
-  { text: "que yo esté bien es tu prioridad",           time: 29000, big: false },
-  { text: "que yo esté bien es tu prioridad",           time: 33000, big: false },
-  { text: "✦",                                          time: 38000, divider: true },
-  { text: "Doy gracias que estás tú",                   time: 43500, big: true },
-  { text: "que nunca has hecho falta",                  time: 47000, big: false },
-  { text: "dejas todo de lado para que yo esté mejor",  time: 50500, big: false },
-  { text: "✦",                                          time: 56000, divider: true },
-  { text: "Quiero ser como tú",                         time: 60000, big: true  },
-  { text: "Quiero ser como tú",                         time: 64500, big: true  },
-  { text: "✦",                                          time: 70000, divider: true },
-  { text: "Espero que cuando me veas te llenes de orgullo", time: 75500, big: false },
-  { text: "espero que cuando me veas lo veas también",  time: 81500, big: true  },
-  { text: "✦",                                          time: 86000, divider: true },
-  { text: "tal vez algún día sea igual de fuerte que tú", time: 89500, big: false },
-  { text: "esa es tu más grande virtud",                time: 95500, big: true  },
-  { text: "✦",                                          time: 100000, divider: true },
-  { text: "Hállame con tus caricias en medio del caos", time: 104500, big: false },
-  { text: "déjame así de cerquita escuchando tu voz",   time: 112500, big: true },
-  { text: "✦",                                          time: 118000, divider: true },
-  { text: "Ay amá",                                     time: 125000, big: true  },
-  { text: "ay amada",                                   time: 128500, big: false },
-  { text: "ay amá",                                     time: 131500, big: true  },
-  { text: "ay amá",                                     time: 131500, big: true  },
+  { text: "Olvido mi malestar",                              big: false },
+  { text: "tú me conoces mejor",                            big: false },
+  
+  { text: "Tú me conoces mejor que yo",                     big: false },
+  { text: "Soy el reflejo de tu amor",                      big: true },
+  { text: "Me aceptas como soy",                            big: false },
+  
+  { text: "Que yo esté bien es tu prioridad",               big: false  },
+  { text: "que yo esté bien es tu prioridad",               big: false  },
+  { text: "✦",                                              divider: true },
+  
+  { text: "Doy gracias que estás tú",                       big: true },
+  { text: "que nunca has hecho falta",                      big: false },
+  { text: "dejas todo de lado para que yo esté mejor",      big: false },
+  
+  { text: "Quiero ser como tú",                             big: true  },
+  { text: "Quiero ser como tú",                             big: true  },
+  { text: "✦",                                              divider: true },
+
+  { text: "Espero que cuando me veas te llenes de orgullo", big: false },
+  
+  { text: "Espero que cuando me veas lo veas también",      big: true },
+  { text: "Tal vez algún día sea igual de fuerte que tú",   big: true },
+  { text: "¿Sabes? Creo que esa es tu más grande virtud",                    big: false  },
+  
+  { text: "Hállame con tus caricias en medio del caos",     big: true },
+  { text: "déjame así de cerquita escuchando tu voz",       big: false },
+  { text: "✦",                                              divider: true },
+  
+  { text: "Ay amá",                                         big: false  },
+  { text: "Ay amada",                                       big: true },
+  { text: "Ay amá",                                        big: false  },
+  { text: "Ay amá",                                        big: false  },
 ];
 
 // Tiempo (ms) entre cada línea que aparece
@@ -250,40 +238,147 @@ function startPetals() {
 //  6. LETRAS — aparecen en secuencia
 // ============================================================
 function scheduleLyrics() {
-  // Limpiamos el contenedor por seguridad
-  lyricsContainer.innerHTML = '';
 
-  LYRICS.forEach((line) => {
-    // 1. Crear el elemento (línea o divisor)
-    const el = document.createElement('div');
-    
-    if (line.divider) {
-      el.className = 'lyric-divider';
-      el.textContent = line.text;
-    } else {
-      el.className = line.big ? 'lyric-line big' : 'lyric-line';
-      el.textContent = line.text;
-    }
+  // Esperar al segundo 22
+  const initialDelay = 22200;
 
-    lyricsContainer.appendChild(el);
+  const lyricGroups = [
 
-    // 2. Programar su aparición según el tiempo definido
+  // Grupo 1
+  [
+    LYRICS[0],
+    LYRICS[1],
+    LYRICS[7]
+  ],
+
+  // Grupo 2
+  [
+    LYRICS[2],
+    LYRICS[3],
+    LYRICS[4]
+  ],
+
+  // Grupo 3
+  [
+    LYRICS[5],
+    LYRICS[6],
+    LYRICS[7]
+  ],
+
+  // Grupo 4
+  [
+    LYRICS[8],
+    LYRICS[9],
+    LYRICS[10]
+  ],
+
+  // Grupo 5
+  [
+    LYRICS[11],
+    LYRICS[12],
+    LYRICS[13]
+  ],
+
+  // Grupo 6
+  [
+    LYRICS[14]
+  ],
+
+  // Grupo 7
+  [
+    LYRICS[15],
+    LYRICS[16],
+    LYRICS[17],
+  ],
+
+    // Grupo 8
+  [
+    LYRICS[18],
+    LYRICS[19],
+    LYRICS[20],
+  ],
+
+  // Grupo 9
+  [
+    LYRICS[21],
+    LYRICS[22],
+    LYRICS[23],
+    LYRICS[24]
+  ]
+
+];
+
+  const groupTimes = [
+  22000,
+  30100,
+  41100,
+  49000,
+  65000,
+  92000,
+  100000,
+  132000,
+  146500
+];
+  lyricGroups.forEach((group, groupIndex) => {
+
     setTimeout(() => {
-      el.classList.add('visible');
-      // Scroll automático para que la letra nueva siempre sea visible
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, line.time);
+
+      // Fade out del grupo anterior
+      lyricsContainer.style.transition = 'opacity 1.5s ease';
+      lyricsContainer.style.opacity = '0';
+
+      setTimeout(() => {
+
+        // Limpiar contenido anterior
+        lyricsContainer.innerHTML = '';
+
+        // Fade in
+        lyricsContainer.style.opacity = '1';
+
+        // Crear nuevas líneas
+        group.forEach((line, lineIndex) => {
+
+          const el = document.createElement('p');
+
+          if (line.divider) {
+            el.classList.add('lyric-divider');
+            el.textContent = line.text;
+          } else {
+            el.classList.add('lyric-line');
+
+            if (line.big) {
+              el.classList.add('big');
+            }
+
+            el.textContent = line.text;
+          }
+
+          lyricsContainer.appendChild(el);
+
+          // Animación de aparición
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, lineIndex * 500);
+
+        });
+
+      }, 1500);
+
+    }, groupTimes[groupIndex]);
+
   });
 
-  // 3. Programar el mensaje final (ajustado al final de la canción)
-  const lastLineTime = LYRICS[LYRICS.length - 1].time;
+  // Mostrar mensaje final
+  const totalTime = 167000;
+
   setTimeout(() => {
     showFinalMessage();
-  }, lastLineTime + 5000);
+  }, totalTime + 3000);
+
 }
 
-/*  
-const allLines = lyricsContainer.querySelectorAll('.lyric-line, .lyric-divider');
+/*
+  const allLines = lyricsContainer.querySelectorAll('.lyric-line, .lyric-divider');
 
   // Las flores tardan ~2.5s en aparecer, esperamos eso antes de empezar la letra
   const initialDelay = 2500;
@@ -299,10 +394,24 @@ const allLines = lyricsContainer.querySelectorAll('.lyric-line, .lyric-divider')
   setTimeout(showFinalMessage, totalTime + FINAL_MESSAGE_DELAY_MS);
 */
 
+
 // ============================================================
 //  7. MENSAJE FINAL
 // ============================================================
 function showFinalMessage() {
+  // Fade out de la música
+let fadeAudio = setInterval(() => {
+
+  if (bgMusic.volume > 0.05) {
+    bgMusic.volume -= 0.05;
+  } else {
+    bgMusic.volume = 0;
+    bgMusic.pause();
+    clearInterval(fadeAudio);
+  }
+
+}, 200);
+  
   // Ocultar letras
   lyricsContainer.style.transition = 'opacity 1.5s ease';
   lyricsContainer.style.opacity    = '0';
