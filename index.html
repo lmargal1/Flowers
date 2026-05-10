@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mamá 💐</title>
+
+  <!-- Google Fonts: tipografía aesthetic, sin cursiva -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       PANTALLA INICIAL: el usuario ve esto primero
+       ============================================= -->
+  <div id="intro-screen">
+    <div class="intro-content">
+      <!-- Flor decorativa arriba del texto -->
+      <div class="intro-flower">🌸</div>
+      <p class="intro-hint">Toca la pantalla</p>
+      <div class="intro-flower small">✿</div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PANTALLA PRINCIPAL: aparece al hacer click
+       ============================================= -->
+  <div id="main-scene" class="hidden">
+
+    <!-- Canvas para los pétalos que caen (dibujados con JS) -->
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- Contenedor de flores SVG animadas -->
+    <div id="flowers-container"></div>
+
+    <!-- Contenedor de los fragmentos de letra -->
+    <div id="lyrics-container"></div>
+
+    <!-- Mensaje final "Te amo mucho, mamá" -->
+    <div id="final-message" class="hidden">
+      <span class="final-text">Te quiero muchbo, mamá, yo siempre uno más que tú</span>
+      <span class="final-emoji">💐</span>
+    </div>
+
+  </div>
+
+  <!-- =============================================
+       AUDIO: pon tu mp3 en la misma carpeta
+       y cambia "cancion.mp3" por el nombre de tu archivo
+       ============================================= -->
+  <audio id="bg-music" loop>
+    <source src="Amá.mpeg" type="audio/mpeg" />
+    <!-- Si el audio no carga, la experiencia sigue funcionando visualmente -->
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
